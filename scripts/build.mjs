@@ -12,10 +12,14 @@ for(const name of fs.readdirSync(path.join(root,'site'))){
   let text=fs.readFileSync(path.join(root,'site',name),'utf8');
   if(name.endsWith('.html')){
     // Repository Pages lives below /repository-name/. Preserve API paths.
-    text=text.replace(/\b(href|src)="\/(?!\/|api\/)([^"]*)"/g,(_,attr,rest)=>`${attr}="./${rest}"`);
+    text=text.replace(/\b(href|src)="\/(?!\/|api\/)([^"]*)"/g,(_,attr,rest)=>{
+      const route=attr==='href'&&rest===''?'review.html':attr==='href'&&rest==='dashboard.html'?'':rest;
+      return `${attr}="./${route}"`;
+    });
     text=text.replace('</head>','<script src="./api-config.js"></script><script src="./api-bridge.js"></script>\n</head>');
   }
-  fs.writeFileSync(path.join(dist,name),text);
+  fs.writeFileSync(path.join(dist,name==='index.html'?'review.html':name),text);
+  if(name==='dashboard.html')fs.writeFileSync(path.join(dist,'index.html'),text);
 }
 fs.writeFileSync(path.join(dist,'api-config.js'),'window.WB_API_ORIGIN = '+JSON.stringify(api.origin)+';\n');
 fs.writeFileSync(path.join(dist,'.nojekyll'),'');

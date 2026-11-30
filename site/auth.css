@@ -1,0 +1,29 @@
+html.wb-locked{background:#f4f5fb!important;overflow:auto!important}
+html.wb-locked body{margin:0!important;background:#f4f5fb!important;overflow:auto!important}
+html.wb-locked body>:not(#wb-lock-screen){display:none!important}
+#wb-lock-screen{position:fixed;inset:0;z-index:2147483000;overflow:auto;display:grid;place-items:center;padding:36px 24px;box-sizing:border-box;background:radial-gradient(ellipse at 18% 18%,#e9e5fb 0,transparent 48%),radial-gradient(ellipse at 85% 90%,#e5edf7 0,transparent 45%),#f5f6fb;color:#222a41;font-family:'Segoe UI','Malgun Gothic',sans-serif}
+#wb-lock-screen[hidden]{display:none!important}
+#wb-lock-screen *{box-sizing:border-box}
+.wb-login-layout{display:grid;grid-template-columns:1fr 410px;gap:90px;align-items:center;width:min(940px,100%)}
+.wb-login-brand{display:flex;align-items:center;gap:12px;margin-bottom:42px}
+.wb-login-logo{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#7561d5;color:#fff;font-size:27px;font-weight:800;box-shadow:0 7px 16px #7361d528}
+.wb-login-brand b{display:block;font-size:14px;letter-spacing:.4px}.wb-login-brand small{display:block;font-size:9px;letter-spacing:2px;color:#9b94b1;margin-top:5px}
+.wb-login-story h1{font-size:37px;line-height:1.55;letter-spacing:-1.7px;font-weight:650;margin:0 0 19px}.wb-login-story h1 span{color:#7760d0}
+.wb-login-story>p{font-size:13px;line-height:1.9;color:#8e92a5;margin:0}
+.wb-login-tags{display:flex;gap:8px;margin-top:27px;flex-wrap:wrap}.wb-login-tags span{font-size:10px;color:#9185b0;padding:7px 10px;border-radius:6px;background:#ffffff8c;border:1px solid #e5e0f1}
+.wb-login-card{padding:35px;border-radius:18px;background:#ffffffeb;border:1px solid #fff;box-shadow:0 20px 75px #39345e0d,0 2px 8px #39345e04}
+.wb-login-icon{width:44px;height:44px;display:grid;place-items:center;background:#f1edfd;color:#7d66d3;border-radius:13px;margin-bottom:24px}.wb-login-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6}
+.wb-login-card h2{font-size:21px;letter-spacing:-.7px;margin:0 0 8px}.wb-login-card>p{font-size:11px;color:#9a9eae;line-height:1.8;margin:0 0 27px}
+.wb-login-label{font-size:11px;font-weight:600;color:#72798c;display:block;margin-bottom:9px}
+.wb-password-field{display:flex;align-items:center;border:1px solid #e1e4ed;border-radius:9px;background:#fcfcfe;transition:border-color .15s,box-shadow .15s}.wb-password-field:focus-within{border-color:#9680df;box-shadow:0 0 0 3px #9580df12}
+#wb-password{min-width:0;flex:1;border:0!important;box-shadow:none!important;outline:none!important;background:transparent!important;padding:14px 13px!important;color:#34354a!important;font:14px 'Segoe UI','Malgun Gothic',sans-serif!important;letter-spacing:1px}
+#wb-password::placeholder{font-size:11px;letter-spacing:0;color:#b5b8c5}
+#wb-password-toggle{border:0;background:transparent;cursor:pointer;padding:12px;color:#a1a6b7;display:grid;place-items:center}#wb-password-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+#wb-login-submit{width:100%;padding:14px;border:0;border-radius:9px;background:#7761d4;color:white;font:600 12px 'Segoe UI','Malgun Gothic',sans-serif;cursor:pointer;margin-top:15px;box-shadow:0 4px 10px #7761d51c;transition:background .15s}#wb-login-submit:hover{background:#6852c2}#wb-login-submit:disabled{opacity:.65;cursor:wait}
+#wb-login-message{min-height:34px;margin:13px 0 0;font-size:11px;line-height:1.7;color:#b86c7c}
+.wb-login-footer{font-size:9px;text-align:center;color:#bcc0cd;border-top:1px solid #f0f1f6;padding-top:20px;margin-top:11px;letter-spacing:.5px}
+.wb-auth-lock{display:inline-flex;align-items:center;gap:5px;border:1px solid #e4e7ef;border-radius:6px;background:#fff;color:#8c82a4;padding:6px 9px;font:11px 'Segoe UI','Malgun Gothic',sans-serif;cursor:pointer;white-space:nowrap}.wb-auth-lock svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5}
+.wb-auth-floating{position:fixed;right:16px;bottom:16px;z-index:1000}
+@media(max-width:760px){.wb-login-layout{display:block;max-width:410px}.wb-login-story h1,.wb-login-story>p,.wb-login-tags{display:none}.wb-login-brand{margin:0 0 24px;justify-content:center}.wb-login-card{padding:29px}.wb-login-card h2{font-size:20px}#wb-lock-screen{padding:25px 20px}}
+@media(prefers-reduced-motion:reduce){.wb-password-field,#wb-login-submit{transition:none}}
+@media(max-width:700px){.wb-auth-lock span{display:none}.wb-auth-lock{padding:6px}}

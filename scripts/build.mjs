@@ -19,7 +19,7 @@ for(const name of fs.readdirSync(path.join(root,'site'))){
       const route=attr==='href'&&rest===''?'review.html':attr==='href'&&rest==='dashboard.html'?'':rest;
       return `${attr}="./${route}"`;
     });
-    text=text.replace('</head>','<script src="./api-config.js"></script><script src="./api-bridge.js"></script>\n</head>');
+    text=text.replace('<head>','<head>\n<script src="./api-config.js"></script><script src="./api-bridge.js"></script>');
     text=text.replace(/\b(href|src)="\.\/([^"?]+\.(?:js|css))(\?[^"\s]*)?"/g,(_,attr,name,query)=>`${attr}="./${name}${query?query+'&':'?'}wb=${assetVersion(name)}"`);
   }
   fs.writeFileSync(path.join(dist,name==='index.html'?'review.html':name),text);

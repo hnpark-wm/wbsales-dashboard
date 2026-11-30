@@ -4,7 +4,7 @@ html.wb-locked body>:not(#wb-lock-screen){display:none!important}
 #wb-lock-screen{position:fixed;inset:0;z-index:2147483000;overflow:auto;display:grid;place-items:center;padding:36px 24px;box-sizing:border-box;background:radial-gradient(ellipse at 18% 18%,#e9e5fb 0,transparent 48%),radial-gradient(ellipse at 85% 90%,#e5edf7 0,transparent 45%),#f5f6fb;color:#222a41;font-family:'Segoe UI','Malgun Gothic',sans-serif}
 #wb-lock-screen[hidden]{display:none!important}
 #wb-lock-screen *{box-sizing:border-box}
-.wb-login-layout{display:grid;grid-template-columns:1fr 410px;gap:90px;align-items:center;width:min(940px,100%)}
+.wb-login-layout{width:min(410px,100%)}
 .wb-login-brand{display:flex;align-items:center;gap:12px;margin-bottom:42px}
 .wb-login-logo{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#7561d5;color:#fff;font-size:27px;font-weight:800;box-shadow:0 7px 16px #7361d528}
 .wb-login-brand b{display:block;font-size:14px;letter-spacing:.4px}.wb-login-brand small{display:block;font-size:9px;letter-spacing:2px;color:#9b94b1;margin-top:5px}
@@ -27,4 +27,5 @@ html.wb-locked body>:not(#wb-lock-screen){display:none!important}
 @media(max-width:760px){.wb-login-layout{display:block;max-width:410px}.wb-login-story h1,.wb-login-story>p,.wb-login-tags{display:none}.wb-login-brand{margin:0 0 24px;justify-content:center}.wb-login-card{padding:29px}.wb-login-card h2{font-size:20px}#wb-lock-screen{padding:25px 20px}}
 @media(prefers-reduced-motion:reduce){.wb-password-field,#wb-login-submit{transition:none}}
 @media(max-width:700px){.wb-auth-lock span{display:none}.wb-auth-lock{padding:6px}}
+
 

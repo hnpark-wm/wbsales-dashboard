@@ -12,7 +12,7 @@
     const headers=new Headers(input instanceof Request?input.headers:undefined);
     new Headers(init?.headers).forEach((v,k)=>headers.set(k,v));
     // Official ngrok header for API calls from a browser on its free tier.
-    if(base.hostname.endsWith('.ngrok-free.app')||base.hostname.endsWith('.ngrok.app'))headers.set('ngrok-skip-browser-warning','1');
+    if(/\.(?:ngrok-free|ngrok)\.(?:app|dev)$/.test(base.hostname))headers.set('ngrok-skip-browser-warning','1');
     if(input instanceof Request)return nativeFetch(new Request(url.href,input),{...init,headers,credentials:'omit'});
     return nativeFetch(url.href,{...init,headers,credentials:'omit'});
   };

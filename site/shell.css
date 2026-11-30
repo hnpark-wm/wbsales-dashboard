@@ -1,0 +1,58 @@
+/* 두 화면의 공통 상단. 높이와 전환 UI 변경은 이 파일에서만 한다. */
+:root{--wb-header-height:56px;--wb-accent:#6b5bdb;--wb-header-line:#e9ecf2}
+.wb-header,.wb-header *{box-sizing:border-box}
+.wb-header#topbar{height:var(--wb-header-height);min-height:var(--wb-header-height);max-height:var(--wb-header-height);display:flex;align-items:center;gap:16px;padding:0 22px;border:0;border-bottom:1px solid var(--wb-header-line);background:#fff;color:#283246;font-family:"Pretendard Variable",Pretendard,"Segoe UI","Malgun Gothic",sans-serif;flex:0 0 var(--wb-header-height);z-index:40;white-space:nowrap}
+.wb-header a{text-decoration:none;color:inherit}
+.wb-brand{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.wb-logo{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:#7564e8;color:#fff;font-size:18px;font-weight:800;letter-spacing:-1px;line-height:1}
+.wb-brand-text{font-size:13px;font-weight:650;letter-spacing:-.4px}
+.wb-header-divider{width:1px;height:19px;background:var(--wb-header-line);flex-shrink:0}
+.wb-view-switch{display:flex;align-items:center;gap:3px;padding:3px;background:#f3f4f8;border-radius:8px;flex-shrink:0}
+.wb-view-link{display:flex;align-items:center;justify-content:center;gap:6px;height:29px;padding:0 13px;border:1px solid transparent;border-radius:5px;font-size:11px;font-weight:550;line-height:1;color:#8c95a6!important;transition:background .15s,color .15s,box-shadow .15s}
+.wb-view-link:hover{color:#6251cb!important;background:#eeecf9}
+.wb-view-link[aria-current=page]{background:#fff;border-color:#eae7f7;color:#6552d2!important;box-shadow:0 1px 3px #1b254509}
+.wb-icon{display:inline-block;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
+.wb-grow{flex:1;min-width:0}
+.wb-actions{display:flex;align-items:center;gap:8px;min-width:0;flex-shrink:0}
+.wb-data,.wb-connection{font-size:10px;color:#8c96a8;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.wb-connection:before{content:"";width:5px;height:5px;background:#42a68b;border-radius:50%}
+.wb-header #chipLatest{padding:0;border:0;background:none;color:#8c96a8;font-size:10px;font-weight:400;white-space:nowrap}
+.wb-header .wb-action,.wb-header .btn{height:30px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;border:1px solid #e8ebf2;border-radius:6px;font:500 11px "Segoe UI","Malgun Gothic",sans-serif;color:#738095;background:#fff;cursor:pointer;white-space:nowrap;line-height:1}
+.wb-header .wb-action:hover,.wb-header .btn:hover{background:#f7f7fc;border-color:#dcd7f2;color:#6756c9}
+.wb-header .btn.primary{background:#7564e8;border-color:#7564e8;color:#fff}
+.wb-header .btn.primary:hover{background:#6655d5}
+.wb-tools{position:relative;font-size:11px;flex-shrink:0}
+.wb-tools>summary{display:flex;align-items:center;justify-content:center;gap:6px;list-style:none;height:30px;padding:0 9px;border:1px solid #e8ebf2;border-radius:6px;color:#738095;cursor:pointer}
+.wb-tools>summary::-webkit-details-marker{display:none}
+.wb-tools[open]>summary{border-color:#cfc7f5;color:#6b5bdb;background:#f7f5ff}
+.wb-tools-panel{position:absolute;right:0;top:38px;width:270px;border:1px solid #e5e8f0;background:white;box-shadow:0 12px 36px #20294518;padding:15px;border-radius:10px;display:flex;flex-direction:column;gap:15px;white-space:normal;color:#657187}
+.wb-tools-panel>p{font-size:10px;color:#929bab;margin:0 0 1px;letter-spacing:.3px}
+.wb-tools-panel .toggle{display:flex;align-items:center;gap:7px;font-size:12px;padding:0;color:#657187}
+.wb-tools-panel input[type=checkbox]{accent-color:#7564e8;margin:0;width:14px;height:14px}
+.wb-zoom{display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.wb-tools-panel select.btn{width:85px;padding:0 8px;display:block}
+.wb-tools-panel #btnJump{width:100%;justify-content:flex-start}
+.wb-source-info{border-top:1px solid #eef0f5;padding-top:11px;display:flex;flex-direction:column;gap:7px}
+.wb-source-info .chip{padding:0;background:transparent;color:#8e98a9;font-size:10px;line-height:1.8;border-radius:0;white-space:normal;margin:0}
+.wb-header a:focus-visible,.wb-header button:focus-visible,.wb-header summary:focus-visible,.wb-header select:focus-visible{outline:3px solid #c4bcf4;outline-offset:3px}
+/* 성과표 헤더는 일반 흐름에 두고 나머지 높이를 캔버스에 배분한다. */
+.sheet-view .wb-header#topbar{position:relative}
+.sheet-view #grid{min-height:0}
+/* 대시보드 헤더는 전체 너비, 사이드 메뉴는 헤더 아래부터 시작한다. */
+body:not(.sheet-view) .wb-header#topbar{position:fixed;top:0;left:0;right:0}
+body:not(.sheet-view) .sidebar{top:var(--wb-header-height);padding-top:22px}
+body:not(.sheet-view) .sidebar>.brand{display:none}
+body:not(.sheet-view) .workspace{margin-top:0;margin-bottom:24px}
+body:not(.sheet-view) .app-shell{padding-top:var(--wb-header-height)}
+body:not(.sheet-view) main#overview{padding-top:25px}
+body:not(.sheet-view) .page-heading{margin-bottom:22px}
+body:not(.sheet-view) .page-heading .eyebrow{display:none}
+body:not(.sheet-view) .page-heading h1{font-size:23px}
+body:not(.sheet-view) .page-heading p{margin-top:8px}
+body:not(.sheet-view) .data-freshness{border:0;background:transparent;padding:0}
+@media(max-width:1150px){.wb-data{display:none}.wb-header#topbar{gap:13px;padding:0 18px}}
+@media(max-width:700px){.wb-header#topbar{gap:9px;padding:0 12px}.wb-brand-text,.wb-header-divider,.wb-data,.wb-connection,.wb-wide{display:none}.wb-logo{width:25px;height:25px;font-size:17px;border-radius:7px}.wb-view-switch{gap:2px;padding:3px}.wb-view-link{height:28px;font-size:10px;padding:0 9px;gap:4px}.wb-view-link .wb-icon{width:12px;height:12px}.wb-actions{gap:5px}.wb-header .wb-action,.wb-header .btn{height:29px;padding:0 7px;font-size:10px}.wb-tools>summary{height:29px;padding:0 6px;font-size:10px;gap:4px}.wb-tools>summary .wb-icon{width:12px;height:12px}.wb-tools-panel{position:fixed;right:12px;top:calc(var(--wb-header-height) + 7px);width:min(280px,calc(100vw - 24px))}.wb-header .wb-refresh-label{display:none}.wb-header .wb-refresh{width:30px}.wb-header .wb-refresh .wb-icon{width:14px;height:14px}body:not(.sheet-view) main#overview{padding-top:23px}body:not(.sheet-view) .page-heading h1{font-size:23px}body:not(.sheet-view) .data-freshness{margin-top:4px}}
+@media(max-width:370px){.wb-header#topbar{gap:6px;padding:0 8px}.wb-view-link{padding:0 7px}.wb-view-link .wb-icon{display:none}.wb-actions{gap:4px}.wb-view-switch{padding:2px}}
+@media(prefers-reduced-motion:reduce){.wb-view-link{transition:none}}
+
+.wb-header .wb-download[aria-current=page]{color:#6b5bdb;border-color:#ddd6fa;background:#f7f5ff}@media(max-width:700px){.wb-header .wb-download-label{display:none}.wb-header .wb-download{width:30px;padding:0}.sheet-view .wb-header .wb-download{display:none}}

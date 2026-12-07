@@ -90,3 +90,11 @@ body.remote [data-del]{display:none}
 /* 표만 보이게: 엑셀 껍데기 제거 */
 #selStat{position:fixed;right:18px;bottom:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.08);display:flex;gap:14px}
 #selStat:empty{display:none}
+/* 시트 탭 (엑셀 아래쪽 시트 이름처럼) 2026-12-03 */
+#sheetTabs{flex:none;height:30px;display:flex;align-items:stretch;gap:0;padding:0 8px;border-top:1px solid #d6d9dd;background:#f3f4f6;font-size:13px;user-select:none}
+#sheetTabs[hidden]{display:none}
+.sheet-tab{display:flex;align-items:center;padding:0 18px;color:#555c66;text-decoration:none;border-right:1px solid #e1e3e6;background:#eceef1}
+.sheet-tab:hover{background:#e3e6ea;color:#1d2430}
+.sheet-tab[aria-current=page]{background:#fff;color:#1f7a4d;font-weight:700;box-shadow:inset 0 -2px 0 #1f7a4d}
+body.sheet-view #selStat{bottom:44px}
+

@@ -17,12 +17,17 @@
   let latest = null;
   const canvas = $('#canvas'), ctx = canvas.getContext('2d'), scroller = $('#scroller'), spacer = $('#spacer');
   const K = (r, c) => r * 4096 + c;
+  // 시트 탭 (2026-12-03): /?sheet=업셀링. 기본은 성과 시트
+  const SHEET = new URLSearchParams(location.search).get('sheet') || '성과';
+  const IS_MAIN = SHEET === '성과';
   const colName = (n) => { let s = ''; while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); } return s; };
   const colNum = (s) => { let n = 0; for (const ch of s) n = n * 26 + ch.charCodeAt(0) - 64; return n; };
 
   // ---------- 데이터 로드 ----------
   async function loadSheet() {
-    S = await (await fetch('/api/sheet')).json();
+    const res = await fetch('/api/sheet' + (IS_MAIN ? '' : '?name=' + encodeURIComponent(SHEET)));
+    S = await res.json(); if (!res.ok) throw new Error(S.error || '시트를 못 불러왔어');
+    renderSheetTabs(S.sheets || ['성과']);
     for (const [addr, v, s, f, e] of S.cells) {
       const m = addr.match(/^([A-Z]+)(\d+)$/);
       cells.set(K(+m[2], colNum(m[1])), { v: e ? { err: v } : v, s, f });
@@ -33,7 +38,7 @@
     for (const c of S.cols) for (let i = c.min; i <= c.max && i <= S.maxCol + 1; i++) S.colInfo[i] = c;
   }
   async function loadValues() {
-    const d = await (await fetch('/api/values')).json();
+    const d = await (await fetch('/api/values' + (IS_MAIN ? '' : '?sheet=' + encodeURIComponent(SHEET)))).json();
     values = new Map();
     for (const [addr, v] of d.values) { const m = addr.match(/^([A-Z]+)(\d+)$/); values.set(K(+m[2], colNum(m[1])), v); }
     showRows = new Set(d.showRows);
@@ -42,6 +47,13 @@
     $('#chipCalc').textContent = `계산 ${(d.calcMs / 1000).toFixed(1)}초 · ${new Date(d.calcAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}`;
     const c = d.counts || {};
     $('#chipRows').textContent = `원본  DB수 ${(c['DB수'] || 0).toLocaleString()}행 · 계약수(일마감) ${(c['계약수(일마감)'] || 0).toLocaleString()}행 · 사용자 ${(c['사용자'] || 0).toLocaleString()}명`;
+  }
+
+  function renderSheetTabs(list) {
+    const nav = $('#sheetTabs'); if (!nav) return;
+    nav.innerHTML = list.map(n => `<a class="sheet-tab" href="${location.pathname + (n === '성과' ? '' : '?sheet=' + encodeURIComponent(n))}"${n === SHEET ? ' aria-current="page"' : ''}>${n.replace(/[&<>"]/g, '')}</a>`).join('');
+    nav.hidden = list.length < 2;
+    document.title = 'WB 성과리뷰 · ' + (IS_MAIN ? '성과표' : SHEET);
   }
 
   // ---------- 레이아웃 ----------
@@ -459,7 +471,7 @@
       await loadSheet(); await loadValues();
       try { const w = await (await fetch('/api/whoami')).json(); $('#btnUpload').hidden = !(w.canUpload ?? w.local); document.body.classList.toggle('remote', !(w.canDelete ?? w.local)); } catch (e) { /* 서버에서 최종 권한 확인 */ }
       layout();
-      jumpLatest();
+      if (IS_MAIN) jumpLatest(); else { sel = { r1: 1, c1: 1, r2: 1, c2: 1 }; draw(); }
       loading(false);
     } catch (e) { $('#loadingText').textContent = '불러오기 실패: ' + e.message; }
   })();

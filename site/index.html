@@ -54,9 +54,23 @@
   </div>
 </div>
 
+<!-- 월 목표 입력 (2026-12-08) -->
+<div class="modal" id="mInput" hidden>
+  <div class="card" style="width:340px">
+    <div class="card-h"><b id="inTitle">목표</b><button class="x" data-close>&times;</button></div>
+    <div class="card-b">
+      <div class="field-label">목표 계약수</div>
+      <input id="inValue" type="text" inputmode="numeric" autocomplete="off" style="width:100%;box-sizing:border-box;font-size:18px;padding:8px 10px;border:1px solid #c9ced4;border-radius:8px">
+      <div id="inErr" style="color:#a33224;font-size:12px;min-height:16px;margin-top:6px"></div>
+      <p class="hint" style="margin-top:4px">저장하면 바로 다시 계산돼(달성률 등). 비우고 저장하면 목표가 지워져.</p>
+    </div>
+    <div class="card-f"><div class="spacer"></div><button class="btn ghost" data-close>취소</button><button class="btn primary" id="inSave">저장</button></div>
+  </div>
+</div>
+
 <div id="toast" hidden></div>
 <script src="/format.js?v=3"></script>
-<script src="/app.js?v=sheets2"></script>
+<script src="/app.js?v=target1"></script>
 <script src="/shell.js?v=1"></script>
 </body>
 </html>

@@ -9,6 +9,8 @@
   let cells = new Map();        // key r*4096+c -> {v,s,f,e}
   let values = new Map();       // 계산 결과 (수식 셀)
   let showRows = new Set();
+  let editable = new Set();     // 화면에서 직접 적는 칸 (월 목표, 2026-12-08)
+  const EDIT_FILL = '#fff4c2';
   let showHidden = false;
   let zoom = 1;
   let colX = [], colW = [], rowY = [], rowH = [];
@@ -36,6 +38,7 @@
     S.fc = S.startCol + S.freeze.cols - 1; // 엑셀 틀고정: 화면 시작 열부터 N개 열
     S.colInfo = new Array(S.maxCol + 2).fill(null);
     for (const c of S.cols) for (let i = c.min; i <= c.max && i <= S.maxCol + 1; i++) S.colInfo[i] = c;
+    editable = new Set((S.editable || []).map(a => { const m = a.match(/^([A-Z]+)(\d+)$/); return K(+m[2], colNum(m[1])); }));
   }
   async function loadValues() {
     const d = await (await fetch('/api/values' + (IS_MAIN ? '' : '?sheet=' + encodeURIComponent(SHEET)))).json();
@@ -165,6 +168,11 @@
         const w = colW[c]; if (!w) continue;
         const st = styleOf(r, c, cells.get(K(r, c)));
         if (st.fill) { ctx.fillStyle = st.fill; ctx.fillRect(xOf(c, q), y, w - 0.5, h - 0.5); }
+        if (editable.has(K(r, c))) {
+          ctx.fillStyle = EDIT_FILL; ctx.fillRect(xOf(c, q), y, w - 0.5, h - 0.5);
+          const v = valueOf(r, c);
+          if (v === null || v === undefined || v === '') { ctx.save(); ctx.font = `italic ${(10 * 4 / 3 * zoom).toFixed(1)}px ${FONT}`; ctx.fillStyle = '#a07a00'; ctx.textBaseline = 'middle'; ctx.fillText('목표 입력', xOf(c, q) + 3 * zoom, y + h / 2); ctx.restore(); }
+        }
       }
     }
     // 2) 글자
@@ -334,6 +342,37 @@
     dragging = !(h.header.col || h.header.row);
     updateFx(); draw();
   });
+  scroller.addEventListener('dblclick', (ev) => { const h = hit(ev); if (h && editable.has(K(h.r, h.c))) openInput(h.r, h.c); });
+  scroller.addEventListener('click', (ev) => { const h = hit(ev); if (h && editable.has(K(h.r, h.c)) && sel.r1 === sel.r2 && sel.c1 === sel.c2) toast('목표 칸이야 · 두 번 클릭하거나 숫자를 바로 치면 입력돼'); });
+
+  // ---------- 목표 입력 (월별 구역 노란 칸) ----------
+  let inputAt = null;
+  function monthLabel(r) { const y = valueOf(r - 1, 4), m = valueOf(r - 1, 5); return (y && m) ? `${y}년 ${m}월` : colName(6) + r; }
+  function openInput(r, c, first) {
+    inputAt = { r, c };
+    const v = valueOf(r, c);
+    $('#inTitle').textContent = monthLabel(r) + ' 목표';
+    const box = $('#inValue'); box.value = first !== undefined ? first : (typeof v === 'number' ? v : '');
+    $('#inErr').textContent = '';
+    $('#mInput').hidden = false; box.focus(); if (first === undefined) box.select();
+  }
+  async function saveInput() {
+    if (!inputAt) return;
+    const { r, c } = inputAt, raw = $('#inValue').value.trim().replace(/,/g, '');
+    if (raw !== '' && !(Number.isFinite(+raw) && +raw >= 0)) { $('#inErr').textContent = '0 이상 숫자만 적어줘 (비우면 목표 삭제)'; return; }
+    const btn = $('#inSave'); btn.disabled = true;
+    try {
+      const res = await fetch('/api/inputs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ addr: colName(c) + r, value: raw === '' ? null : +raw }) });
+      const d = await res.json(); if (!res.ok) throw new Error(d.error);
+      const k = K(r, c); cells.set(k, { ...(cells.get(k) || { s: undefined, f: null }), v: d.value });
+      closeModals(); await loadValues(); layout(); draw();
+      toast(`${monthLabel(r)} 목표 ${d.value === null ? '삭제' : d.value.toLocaleString() + '건'} · 다시 계산 완료`);
+    } catch (e) { $('#inErr').textContent = '저장 실패: ' + e.message; }
+    btn.disabled = false;
+  }
+  $('#inSave').addEventListener('click', saveInput);
+  $('#inValue').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); saveInput(); } });
+
   window.addEventListener('mousemove', (ev) => { if (!dragging) return; const h = hit(ev); if (!h) return; if (h.r !== sel.r2 || h.c !== sel.c2) { sel.r2 = h.r; sel.c2 = h.c; updateStat(); draw(); } });
   window.addEventListener('mouseup', () => { dragging = false; });
   scroller.addEventListener('scroll', draw);
@@ -348,6 +387,10 @@
   }
   window.addEventListener('keydown', (ev) => {
     if (document.querySelector('.modal:not([hidden])')) { if (ev.key === 'Escape') closeModals(); return; }
+    if (editable.has(K(sel.r1, sel.c1)) && sel.r1 === sel.r2 && sel.c1 === sel.c2 && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+      if (/^[0-9]$/.test(ev.key)) { ev.preventDefault(); openInput(sel.r1, sel.c1, ev.key); return; }
+      if (ev.key === 'F2') { ev.preventDefault(); openInput(sel.r1, sel.c1); return; }
+    }
     const mv = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1], Enter: [1, 0], Tab: [0, 1] }[ev.key];
     if (mv) {
       ev.preventDefault();
